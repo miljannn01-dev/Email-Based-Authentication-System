@@ -1,0 +1,165 @@
+/* =========================
+   Premium Glassmorphic Purple Theme v3
+========================= */
+:root {
+    /* Color Palette */
+    --glass-bg: rgba(255, 255, 255, 0.25);
+    --accent: hsl(265, 70%, 55%);          /* Main purple */
+    --accent-hover: hsl(265, 75%, 45%);    /* Hover purple */
+    --text-main: #1a1c1e;
+    --text-secondary: #555770;
+    --input-border: rgba(200, 200, 210, 0.25);
+    --shadow: 0 10px 30px rgba(50, 30, 80, 0.08);
+    --shadow-hover: 0 14px 50px rgba(50, 30, 80, 0.15);
+
+    /* Sizes */
+    --radius: 1.25rem;
+    --transition: 0.35s ease;
+}
+
+/* ===== Body ===== */
+body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: radial-gradient(circle at top left, #f3f0ff, #e0d4ff);
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    margin: 0;
+    color: var(--text-main);
+    overflow-x: hidden;
+}
+
+/* ===== Container / Card ===== */
+.container {
+    width: min(90%, 440px);
+    padding: 3rem 2.5rem;
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    transition: transform var(--transition), box-shadow var(--transition), background 0.35s;
+
+    &:hover {
+        transform: translateY(-6px);
+        box-shadow: var(--shadow-hover);
+    }
+}
+
+/* ===== Headings ===== */
+h2 {
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    color: var(--text-main);
+    margin-bottom: 2.5rem;
+    text-align: center;
+    font-size: 2rem;
+}
+
+/* ===== Inputs ===== */
+input {
+    width: 100%;
+    padding: 16px 22px;
+    margin: 0.75rem 0;
+    border: 1.5px solid var(--input-border);
+    border-radius: var(--radius);
+    box-sizing: border-box;
+    transition: all 0.3s ease;
+    background: rgba(255, 255, 255, 0.75);
+    font-size: 1rem;
+    color: var(--text-main);
+
+    &:focus {
+        outline: none;
+        border-color: var(--accent);
+        box-shadow: 0 0 0 6px rgba(138, 85, 255, 0.15);
+        background: rgba(255, 255, 255, 0.85);
+    }
+}
+
+/* ===== Buttons ===== */
+button {
+    width: 100%;
+    padding: 16px;
+    margin-top: 1.25rem;
+    background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+    border: none;
+    border-radius: var(--radius);
+    color: #fff;
+    font-weight: 700;
+    font-size: 1.05rem;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+
+    &:hover {
+        filter: brightness(1.08);
+        box-shadow: 0 10px 30px rgba(138, 85, 255, 0.35);
+        transform: translateY(-2px);
+    }
+
+    &:active {
+        transform: scale(0.97);
+    }
+
+    /* Fancy animated gradient overlay */
+    &::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: rgba(255, 255, 255, 0.15);
+        transform: skewX(-20deg);
+        transition: all 0.5s ease;
+    }
+
+    &:hover::after {
+        left: 100%;
+    }
+}
+
+/* ===== Messages ===== */
+.message, .success {
+    font-size: 0.9rem;
+    margin-top: 1rem;
+    padding: 0.8rem 1rem;
+    border-radius: var(--radius);
+    font-weight: 500;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(4px);
+}
+
+.message {
+    background: rgba(255, 230, 230, 0.8);
+    color: #e53e3e;
+}
+
+.success {
+    background: rgba(220, 255, 240, 0.8);
+    color: #38a169;
+}
+
+/* ===== Links ===== */
+a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.25s ease;
+
+    &:hover {
+        color: var(--accent-hover);
+    }
+}
+
+/* ===== Responsive Text ===== */
+@media (max-width: 480px) {
+    h2 { font-size: 1.75rem; }
+    button, input { font-size: 0.95rem; padding: 14px 18px; }
+    .container { padding: 2rem 1.5rem; }
+}
